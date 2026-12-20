@@ -1,6 +1,9 @@
 import { defineConfig } from 'vite-plus';
 
 export default defineConfig({
+  test: {
+    clearMocks: false,
+  },
   staged: {
     '*': 'vp check --fix',
     '*.{ts,vue}': 'vp test related --run',

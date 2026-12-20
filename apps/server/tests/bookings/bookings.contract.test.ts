@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeAll, beforeEach } from 'vitest';
+import { describe, it, expect, beforeAll, beforeEach } from 'vite-plus/test';
 import request from 'supertest';
 import { createApp } from '#/app.ts';
 import { bookingSchema } from 'utils/booking-schema';

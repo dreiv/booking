@@ -201,8 +201,8 @@ onMounted(() => {
       @submit.prevent="onSubmit"
     >
       <Input v-model="filters.location" placeholder="Where to?" class="lg:col-span-2" />
-      <Input v-model="filters.checkIn" type="date" />
-      <Input v-model="filters.checkOut" type="date" />
+      <Input v-model="filters.checkIn" type="date" placeholder="Check in" />
+      <Input v-model="filters.checkOut" type="date" placeholder="Check out" />
       <Input v-model.number="filters.guests" type="number" min="1" placeholder="Guests" />
       <Input v-model.number="filters.priceMin" type="number" min="0" placeholder="Min price" />
       <Input v-model.number="filters.priceMax" type="number" min="0" placeholder="Max price" />
@@ -261,7 +261,7 @@ onMounted(() => {
         >
           No photo
         </div>
-        <h3 class="line-clamp-1 text-lg font-semibold">{{ stay.hotel.name }}</h3>
+        <h2 class="line-clamp-1 text-lg font-semibold">{{ stay.hotel.name }}</h2>
         <p class="mt-1 text-sm text-muted-foreground">
           {{ stay.hotel.location }} · {{ stay.roomType.name }}
         </p>

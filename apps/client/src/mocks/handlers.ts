@@ -16,7 +16,35 @@ const mockBooking = {
   createdAt: '2026-07-01T10:00:00.000Z',
 };
 
+const mockSearchResult = {
+  hotel: {
+    hotelId: 1,
+    name: 'MSW Grand Hotel',
+    address: '1 Test Street',
+    location: 'Testville',
+    description: null,
+  },
+  roomType: {
+    roomTypeId: 1,
+    hotelId: 1,
+    name: 'Deluxe Room',
+    description: null,
+    maxOccupancy: 2,
+    amenities: ['wifi'],
+    overbookingRate: '0',
+  },
+  nightlyRates: [{ date: '2026-08-01', rate: '100' }],
+  totalPrice: '300',
+  roomsAvailable: 5,
+};
+
 export const handlers = [
+  http.get('/api/v1/search', () =>
+    HttpResponse.json({
+      data: [mockSearchResult],
+      meta: { page: 1, limit: 20, totalRecords: 1, totalPages: 1 },
+    }),
+  ),
   http.get('/api/v1/bookings', () =>
     HttpResponse.json({
       data: [mockBooking],
